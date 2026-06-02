@@ -4,7 +4,11 @@
  */
 package com.feo3o.patient_management.service;
 
+import com.feo3o.patient_management.model.Patient;
 import com.feo3o.patient_management.repository.PatientRepository;
+import com.feo3o.patient_management.service.dto.PatientResponseDTO;
+import com.feo3o.patient_management.service.mapper.PatientMapper;
+import java.util.List;
 import org.springframework.stereotype.Service;
 
 /**
@@ -19,5 +23,12 @@ public class PatientService {
     
     public PatientService(PatientRepository patientRepository){
         this.patientRepository = patientRepository;
+    }
+    
+    // Get all patients
+    public List<PatientResponseDTO> getPatients(){
+        List<Patient> patients = patientRepository.findAll();
+        List<PatientResponseDTO> patientResponseDTOs = patients.stream().map(patient -> PatientMapper.toDTO(patient)).toList();
+        return patientResponseDTOs;
     }
 }
